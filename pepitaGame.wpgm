@@ -1,6 +1,7 @@
 import pepita.*
 import direcciones.*
 import wollok.game.*
+import extras.*
 
 program PepitaGame {
 	game.title("Pepita")
@@ -8,12 +9,16 @@ program PepitaGame {
 	game.width(10)
 	game.boardGround("fondo2.jpg")
 
+
+	game.addVisual(nido)	
+	game.addVisual(silvestre)
 	game.addVisual(pepita)
+
 
 	keyboard.left().onPressDo({ pepita.mover(izquierda)})
 	keyboard.right().onPressDo({ pepita.mover(derecha)})
 	keyboard.up().onPressDo({ pepita.mover(arriba)})
 	keyboard.down().onPressDo({ pepita.mover(abajo)})
-
+	game.onCollideDo(pepita,{nido => game.say(pepita, "gane")})
 	game.start()
 }
