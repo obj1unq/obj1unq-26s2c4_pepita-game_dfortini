@@ -1,13 +1,19 @@
 import wollok.game.*
-
+import extras.*
 object pepita {
 
-	var property energia = 100 //El getter y setter solo lo necesito para testear
-	var position = game.origin()
+	var property energia = 1000 //El getter y setter solo lo necesito para testear
+	var position = game.at(0,0)
+	const imagenAgotada = "pepita-gris.png"
+	const imagenPepitaGrande = "pepita-grande.png"
+	const imagenPepitaNormal = "pepita.png"
+	var property image = imagenPepitaNormal
 
-	method image() { //metodo necesario para wollok game
-		return "pepita.png"
-	}
+
+	// method image() { //metodo necesario para wollok game
+	
+	//	return image
+	//}
 
 	method position() { //metodo necesario para wollok game
 		return position
@@ -52,5 +58,14 @@ object pepita {
 		position = nuevaPosition //ahora si puedo modificar la posicion
 	}
 
+	method choqueConElNido(){ 
+			game.onCollideDo(self ,{nido => 
+				self.cambiarImagenA(imagenPepitaGrande )
+			})}
+	method cambiarImagenA(imagen) {
+			self.image(imagen) 
+	}
 }
+
+
 
